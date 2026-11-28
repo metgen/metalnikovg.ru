@@ -8,10 +8,10 @@ export function FooterNav() {
   return (
     <div className="flex flex-col gap-4 px-1 md:flex-row md:justify-end md:gap-24 md:px-0 md:text-right">
       <div className="space-y-1 md:space-y-4">
-        <div className="flex h-11 items-center font-semibold md:justify-end">
+        <div className="flex h-6 items-center font-semibold md:justify-end">
           <span>Карта сайта</span>
         </div>
-        <ul className="flex gap-2 md:flex-col md:gap-3">
+        <ul className="flex flex-wrap gap-2 md:flex-row md:justify-end md:gap-x-3 md:gap-y-2">
           {FOOTER_NAV_LINKS.map((link, idx) => (
             <Fragment key={link.title}>
               <li>
