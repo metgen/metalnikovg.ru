@@ -49,6 +49,10 @@ module.exports = {
           '0%, 49%': { opacity: '1' },
           '50%, 100%': { opacity: '0' },
         },
+        marquee: {
+          from: { transform: 'translateX(0)' },
+          to: { transform: 'translateX(-50%)' },
+        },
       },
       animation: {
         wiggle: 'wiggle 7s linear infinite',
@@ -58,6 +62,7 @@ module.exports = {
         'music-bar-4': 'music-bar-4 .8s linear infinite',
         'scale-up': 'scale-up 150ms ease-in-out forwards',
         'cursor-blink': 'cursor-blink 1.1s step-end infinite',
+        marquee: 'marquee 10s linear infinite',
       },
       boxShadow: {
         demure: 'rgba(0, 0, 0, 0.3) 0 35px 60px -15px',

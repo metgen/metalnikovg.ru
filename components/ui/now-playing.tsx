@@ -1,6 +1,7 @@
 'use client'
 
 import { clsx } from 'clsx'
+import { useEffect, useRef, useState } from 'react'
 import { Brand } from '~/components/ui/brand'
 import { GrowingUnderline } from '~/components/ui/growing-underline'
 import { Link } from '~/components/ui/link'
@@ -32,32 +33,85 @@ export function SpotifyNowPlaying({
       ) : (
         <Brand as="icon" name="Spotify" className="h-5.5 w-5.5 shrink-0" />
       )}
-      <div className="ml-2 inline-flex truncate">
+      <div className="ml-2 flex min-w-0 items-center">
         {songUrl ? (
           <>
             <MusicWaves className="mr-2" />
             <Link
               href={songUrl}
-              className="font-medium text-[--song-color]"
+              className="min-w-0 font-medium text-[--song-color]"
               title={`${title} - ${artist || 'Spotify'}`}
             >
               {songEffect === 'underline' ? (
-                <GrowingUnderline data-umami-event="spotify-now-playing-view-song">
-                  {title}
-                </GrowingUnderline>
+                <MarqueeText text={title!}>
+                  <GrowingUnderline data-umami-event="spotify-now-playing-view-song">
+                    {title}
+                  </GrowingUnderline>
+                </MarqueeText>
               ) : (
-                <span data-umami-event="spotify-now-playing-view-song">{title}</span>
+                <MarqueeText text={title!}>
+                  <span data-umami-event="spotify-now-playing-view-song">{title}</span>
+                </MarqueeText>
               )}
             </Link>
           </>
         ) : (
           <p className="font-medium text-[--song-color]">Not Playing</p>
         )}
-        <span className="mx-2 text-[--artist-color]">{' – '}</span>
-        <p className="spotify-artist max-w-max truncate text-[--artist-color]">
-          {artist || 'Spotify'}
-        </p>
+        {artist && (
+          <>
+            <span className="mx-2 shrink-0 text-[--artist-color]">{' – '}</span>
+            <p className="spotify-artist max-w-max truncate text-[--artist-color]">{artist}</p>
+          </>
+        )}
       </div>
     </div>
+  )
+}
+
+function MarqueeText({ text, children }: { text: string; children: React.ReactNode }) {
+  let containerRef = useRef<HTMLSpanElement>(null)
+  let contentRef = useRef<HTMLSpanElement>(null)
+  let [overflowing, setOverflowing] = useState(false)
+  let [duration, setDuration] = useState(8)
+
+  useEffect(() => {
+    let container = containerRef.current
+    let content = contentRef.current
+    if (!container || !content) return
+
+    let measure = () => {
+      let fullWidth = content.offsetWidth
+      let visibleWidth = container.clientWidth
+      let isOverflowing = fullWidth > visibleWidth + 1
+      setOverflowing(isOverflowing)
+      // Keep a readable speed of roughly 40px per second.
+      setDuration(Math.max(6, Math.round(fullWidth / 40)))
+    }
+
+    measure()
+    let observer = new ResizeObserver(measure)
+    observer.observe(container)
+    return () => observer.disconnect()
+  }, [text])
+
+  return (
+    <span ref={containerRef} className="block overflow-hidden whitespace-nowrap">
+      <span
+        className={clsx('inline-flex w-max', overflowing && 'animate-marquee')}
+        style={overflowing ? { animationDuration: `${duration}s` } : undefined}
+      >
+        <span className="inline-flex shrink-0 pr-8">
+          <span ref={contentRef} className="inline-flex">
+            {children}
+          </span>
+        </span>
+        {overflowing && (
+          <span aria-hidden className="inline-flex shrink-0 pr-8">
+            {children}
+          </span>
+        )}
+      </span>
+    </span>
   )
 }
