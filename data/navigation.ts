@@ -1,13 +1,13 @@
 export const HEADER_NAV_LINKS = [
-  { href: '/blog', title: 'Блог', emoji: 'writing-hand' },
-  { href: '/snippets', title: 'Сниппеты', emoji: 'dna' },
-  { href: '/projects', title: 'Проекты', emoji: 'man-technologist' },
-  { href: '/about', title: 'О сайте', emoji: 'spiral-notepad' },
+  { href: '/blog', title: 'blog', emoji: 'writing-hand' },
+  { href: '/snippets', title: 'snippets', emoji: 'dna' },
+  { href: '/projects', title: 'projects', emoji: 'man-technologist' },
+  { href: '/about', title: 'about', emoji: 'spiral-notepad' },
 ]
 
 export const MORE_NAV_LINKS = [
-  { href: 'https://gallery.metalnikovg.ru/', title: 'Галлерея' , emoji: 'film-frames' },
-  { href: '/tags', title: 'Теги', emoji: 'label' },
+  { href: 'https://gallery.metalnikovg.ru/', title: 'gallery', emoji: 'film-frames' },
+  { href: '/tags', title: 'tags', emoji: 'label' },
 ]
 
 export const FOOTER_NAV_LINKS = [
