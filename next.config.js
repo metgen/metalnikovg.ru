@@ -75,6 +75,7 @@ module.exports = () => {
           hostname: 'i.scdn.co', // Spotify album covers
         },
       ],
+      qualities: [75, 100],
       unoptimized,
     },
     async headers() {

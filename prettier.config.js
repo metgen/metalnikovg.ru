@@ -6,5 +6,6 @@ module.exports = {
   useTabs: false,
   trailingComma: 'es5',
   bracketSpacing: true,
+  tailwindStylesheet: './css/tailwind.css',
   plugins: ['prettier-plugin-tailwindcss'],
 }

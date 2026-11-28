@@ -39,7 +39,7 @@ export function SpotifyNowPlaying({
             <MusicWaves className="mr-2" />
             <Link
               href={songUrl}
-              className="min-w-0 font-medium text-[--song-color]"
+              className="min-w-0 font-medium text-[var(--song-color)]"
               title={`${title} - ${artist || 'Spotify'}`}
             >
               {songEffect === 'underline' ? (
@@ -56,12 +56,12 @@ export function SpotifyNowPlaying({
             </Link>
           </>
         ) : (
-          <p className="font-medium text-[--song-color]">Not Playing</p>
+          <p className="font-medium text-[var(--song-color)]">Not Playing</p>
         )}
         {artist && (
           <>
-            <span className="mx-2 shrink-0 text-[--artist-color]">{' – '}</span>
-            <p className="spotify-artist max-w-max truncate text-[--artist-color]">{artist}</p>
+            <span className="mx-2 shrink-0 text-[var(--artist-color)]">{' – '}</span>
+            <p className="spotify-artist max-w-max truncate text-[var(--artist-color)]">{artist}</p>
           </>
         )}
       </div>

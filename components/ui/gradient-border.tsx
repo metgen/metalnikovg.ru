@@ -18,14 +18,14 @@ export function GradientBorder({
       <span
         className={clsx([
           'absolute -top-px right-4 h-px w-[40%]',
-          'bg-gradient-to-r from-blue-500/0 via-indigo-500/40 to-indigo-500/0',
+          'bg-linear-to-r from-blue-500/0 via-indigo-500/40 to-indigo-500/0',
           'dark:from-indigo-400/0 dark:via-indigo-400/40 dark:to-indigo-400/0',
         ])}
       />
       <span
         className={clsx([
-          'absolute -left-px top-4 h-[40%] w-px',
-          'bg-gradient-to-b from-indigo-500/0 via-indigo-500/40 to-indigo-500/0',
+          'absolute top-4 -left-px h-[40%] w-px',
+          'bg-linear-to-b from-indigo-500/0 via-indigo-500/40 to-indigo-500/0',
           'dark:from-indigo-400/0 dark:via-indigo-400/40 dark:to-indigo-400/0',
         ])}
       />

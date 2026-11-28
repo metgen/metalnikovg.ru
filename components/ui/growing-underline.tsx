@@ -19,7 +19,7 @@ export function GrowingUnderline({
   return (
     <Component
       className={clsx([
-        'bg-gradient-to-r bg-left-bottom bg-no-repeat',
+        'bg-linear-to-r bg-left-bottom bg-no-repeat',
         'transition-[background-size] duration-[var(--duration,300ms)]',
         'from-teal-200 to-teal-100',
         'dark:from-teal-800 dark:to-teal-900',
