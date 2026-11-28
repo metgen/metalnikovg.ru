@@ -16,17 +16,19 @@ export function ProfileCard() {
           'outline outline-1 outline-gray-100 dark:outline-gray-600'
         )}
       >
-        <Image
-          src={SITE_METADATA.siteLogo}
-          alt={SITE_METADATA.title}
-          width={550}
-          height={350}
-          style={{
-            objectPosition: '0% 0%',
-            aspectRatio: '400/240',
-          }}
-          loading="eager"
-        />
+        <div className="max-h-[50vh] md:max-h-none">
+          <Image
+            src={SITE_METADATA.siteLogo}
+            alt={SITE_METADATA.title}
+            width={550}
+            height={350}
+            style={{
+              objectPosition: '0% 0%',
+              aspectRatio: '400/240',
+            }}
+            loading="eager"
+          />
+        </div>
         <SpotifyNowPlaying
           className={clsx([
             'bg-gray-900 px-3 py-1.5 xl:px-5',
