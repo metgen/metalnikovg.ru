@@ -1,7 +1,6 @@
 'use client'
 import type { CoreContent } from 'pliny/utils/contentlayer'
 import type { Blog, Snippet } from '~/.contentlayer/generated'
-// import { ProfileCard } from '~/components/cards/profile'
 import { Container } from '~/components/ui/container'
 // import { Twemoji } from '~/components/ui/twemoji'
 import { Greeting } from './greeting'
@@ -37,10 +36,10 @@ export function Home({
         <div className="py-6 md:pb-8 xl:grid xl:grid-cols-3">
           <div className="space-y-4 md:space-y-6 md:pr-8 xl:col-span-2">
             <Greeting />
-            <div className="text-base leading-7 text-gray-600 dark:text-gray-400 md:text-lg md:leading-8">
+            <div className="text-base leading-7 text-gray-600 md:text-lg md:leading-8 dark:text-gray-400">
               <Intro />
               <TypedBios />
-              <div className="mb-6 mt-4 md:mb-8">
+              <div className="mt-4 mb-6 md:mb-8">
                 <p>
                   Даже если эта информация уже доступна на других ресурсах, то возможно мой способ
                   ее формулирования и подачи может оказаться вам ближе и вы сможете найти здесь
@@ -50,7 +49,7 @@ export function Home({
               {/* <BlogLinks /> */}
             </div>
           </div>
-          <div className="hidden pl-4 pt-8 xl:block">
+          <div className="hidden pt-8 pl-4 xl:block">
             {/* <ProfileCard /> */}
             <BlogHome className="mx-auto aspect-square w-[100px] max-w-[80vw] md:w-[300px]" />
           </div>
