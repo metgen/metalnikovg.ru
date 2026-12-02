@@ -61,7 +61,9 @@ export function SpotifyNowPlaying({
         {artist && (
           <>
             <span className="mx-2 shrink-0 text-[var(--artist-color)]">{' – '}</span>
-            <p className="spotify-artist max-w-max truncate text-[var(--artist-color)]">{artist}</p>
+            <p className="spotify-artist max-w-[45%] shrink-0 truncate text-[var(--artist-color)]">
+              {artist}
+            </p>
           </>
         )}
       </div>
@@ -80,19 +82,37 @@ function MarqueeText({ text, children }: { text: string; children: React.ReactNo
     let content = contentRef.current
     if (!container || !content) return
 
+    let cancelled = false
+    let frame = 0
     let measure = () => {
-      let fullWidth = content.offsetWidth
+      let fullWidth = content.getBoundingClientRect().width
       let visibleWidth = container.clientWidth
-      let isOverflowing = fullWidth > visibleWidth + 1
+      let isOverflowing = fullWidth > visibleWidth + 0.5
       setOverflowing(isOverflowing)
-      // Keep a readable speed of roughly 40px per second.
-      setDuration(Math.max(6, Math.round(fullWidth / 40)))
+      // Keep a readable speed of roughly 40px per second, including the gap
+      // between the two copies of the text.
+      setDuration(Math.max(6, Math.round((fullWidth + 32) / 40)))
+    }
+    // The width of the text can change after webfonts load or when the card is
+    // resized, so measure both the container and the content on the next frame.
+    let schedule = () => {
+      if (cancelled) return
+      cancelAnimationFrame(frame)
+      frame = requestAnimationFrame(measure)
     }
 
-    measure()
-    let observer = new ResizeObserver(measure)
+    schedule()
+    let observer = new ResizeObserver(schedule)
     observer.observe(container)
-    return () => observer.disconnect()
+    observer.observe(content)
+
+    document.fonts?.ready.then(schedule)
+
+    return () => {
+      cancelled = true
+      cancelAnimationFrame(frame)
+      observer.disconnect()
+    }
   }, [text])
 
   return (
@@ -101,7 +121,7 @@ function MarqueeText({ text, children }: { text: string; children: React.ReactNo
         className={clsx('inline-flex w-max', overflowing && 'animate-marquee')}
         style={overflowing ? { animationDuration: `${duration}s` } : undefined}
       >
-        <span className="inline-flex shrink-0 pr-8">
+        <span className={clsx('inline-flex shrink-0', overflowing && 'pr-8')}>
           <span ref={contentRef} className="inline-flex">
             {children}
           </span>

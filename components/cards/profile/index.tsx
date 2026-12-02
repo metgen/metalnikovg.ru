@@ -16,7 +16,7 @@ export function ProfileCard() {
           'outline outline-1 outline-gray-100 dark:outline-gray-600'
         )}
       >
-        <div className="max-h-[50vh] md:max-h-none">
+        <div className="max-h-[50vh] overflow-hidden md:max-h-none">
           <Image
             src={SITE_METADATA.siteLogo}
             alt={SITE_METADATA.title}
